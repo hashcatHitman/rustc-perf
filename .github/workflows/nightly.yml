@@ -55,29 +55,29 @@ jobs:
           tar -czvf $ARCHIVE_NAME rustc-perf-site
           echo "ARCHIVE_NAME=${ARCHIVE_NAME}" >> $GITHUB_ENV
 
-      - name: Create release 1
-        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
-        with:
-          body: Nightly release 1 no2 of `rustc-perf` (commit `${{ github.sha }}`, date ${{ env.RUSTC_PERF_VERSION }})
-          token: ${{ secrets.GITHUB_TOKEN }}
-          allowUpdates: true
-          name: Nightly ${{ env.RUSTC_PERF_VERSION }}
-          prerelease: true
-          tag: nightly
-          commit: ${{ github.sha }}
-          artifacts: ${{ env.ARCHIVE_NAME }}
-          removeArtifacts: true
-      # - name: Crate release 2
-      #   run: gh release create ${TAG} -t ${NAME} -p ${PRERELEASE} --target \
-      #     ${COMMIT} -n ${BODY} ${ARTIFACTS}
-      #   env:
-      #     BODY: Nightly release 2 of no2 `rustc-perf` (commit `${{ github.sha }}`, date ${{ env.RUSTC_PERF_VERSION }})
-      #     GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #     ALLOW_UPDATES: true # TODO
-      #     NAME: Nightly ${{ env.RUSTC_PERF_VERSION }}
-      #     PRERELEASE: true
-      #     TAG: nightly
-      #     COMMIT: ${{ github.sha }}
-      #     ARTIFACTS: ${{ env.ARCHIVE_NAME }}
-      #     REMOVE_ARTIFACTS: true # TODO
+      # - name: Create release 1
+      #   uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1.21.0
+      #   with:
+      #     body: Nightly release 1 no2 of `rustc-perf` (commit `${{ github.sha }}`, date ${{ env.RUSTC_PERF_VERSION }})
+      #     token: ${{ secrets.GITHUB_TOKEN }}
+      #     allowUpdates: true
+      #     name: Nightly ${{ env.RUSTC_PERF_VERSION }}
+      #     prerelease: true
+      #     tag: nightly
+      #     commit: ${{ github.sha }}
+      #     artifacts: ${{ env.ARCHIVE_NAME }}
+      #     removeArtifacts: true
+      - name: Create release 2
+        run: gh release create ${TAG} -t ${NAME} -p ${PRERELEASE} --target \
+          ${COMMIT} -n ${BODY} ${ARTIFACTS}
+        env:
+          BODY: Nightly release 2 of no2 `rustc-perf` (commit `${{ github.sha }}`, date ${{ env.RUSTC_PERF_VERSION }})
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALLOW_UPDATES: true # TODO
+          NAME: Nightly lol ${{ env.RUSTC_PERF_VERSION }}
+          PRERELEASE: true
+          TAG: nightly
+          COMMIT: ${{ github.sha }}
+          ARTIFACTS: ${{ env.ARCHIVE_NAME }}
+          REMOVE_ARTIFACTS: true # TODO
 
