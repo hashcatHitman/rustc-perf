@@ -1,12 +1,9 @@
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: [
-    "github>rust-lang/renovate",
-    "docker:disable",
-  ],
-  ignorePaths: [
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>rust-lang/renovate"],
+  "ignorePaths": [
     "collector/compile-benchmarks/**",
-    "collector/runtime-benchmarks/**",
+    "collector/runtime-benchmarks/**"
   ],
   "lockFileMaintenance": {
     "extends": ["schedule:monthly"]
@@ -22,5 +19,5 @@
       "matchManagers": ["github-actions"],
       "extends": ["schedule:monthly"]
     }
-  ],
+  ]
 }
