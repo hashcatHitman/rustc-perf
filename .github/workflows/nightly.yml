@@ -68,7 +68,7 @@ jobs:
       #     artifacts: ${{ env.ARCHIVE_NAME }}
       #     removeArtifacts: true
       - name: Create release 2
-        run: gh release create "${TAG}" -t "${NAME}" -p "${PRERELEASE}" --target \
+        run: gh release create "${TAG}" -t "${NAME}" --prerelease="${PRERELEASE}" --target \
           "${COMMIT}" -n "${BODY}" "${ARTIFACTS}"
         env:
           BODY: Nightly release 2 of no2 `rustc-perf` (commit `${{ github.sha }}`, date ${{ env.RUSTC_PERF_VERSION }})
